@@ -17,4 +17,4 @@
   . Per ciascun tipo sono presenti 240 istanze:
 
   - 120 di biscotti conformi (/interi dritti e interi girati/),
-  - 120 istanze di biscotti non-conformi (/rotti dritti e rotti girati/).
+  - 120 istanze di biscotti non-conformi (/rotti dritti e rotti girati/).q
