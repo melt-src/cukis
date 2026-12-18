@@ -1,0 +1,4 @@
+* Cukis
+
+  An object-detection and quality control for delicious cookies written in
+  MATLAB.
