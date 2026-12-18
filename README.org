@@ -3,9 +3,9 @@
   Pipeline di object-detection e controllo qualità per biscotti implementata in
   MATLAB.
 
-** Biscotti
+** Dataset
 
-  Il dataset contiene *sei tipi* di biscotti:
+  Il dataset contiene un totale di 1440 istanze, divise in *6 tipi* di biscotti:
 
   - Pan di stelle,
   - Galletti,
@@ -14,6 +14,7 @@
   - Abbracci,
   - Cookies
 
-  . Per ciascun tipo sono presenti 120 istanze di biscotti conformi (/interi dritti
-  e interi girati/), e 120 istanze di biscottio non-conformi (/rotti dritti e
-  rotti girati/), per un totale di 240 istanze per tipo e 1440 istanze totali.
+  . Per ciascun tipo sono presenti 240 istanze:
+
+  - 120 di biscotti conformi (/interi dritti e interi girati/),
+  - 120 istanze di biscotti non-conformi (/rotti dritti e rotti girati/).
