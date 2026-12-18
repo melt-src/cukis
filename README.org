@@ -1,4 +1,19 @@
-* Cukis
+* Nome da decidere
 
-  An object-detection and quality control for delicious cookies written in
+  Pipeline di object-detection e controllo qualità per biscotti implementata in
   MATLAB.
+
+** Biscotti
+
+  Il dataset contiene *sei tipi* di biscotti:
+
+  - Pan di stelle,
+  - Galletti,
+  - Gocciole,
+  - Pavesini,
+  - Abbracci,
+  - Cookies
+
+  . Per ciascun tipo sono presenti 120 istanze di biscotti conformi (/interi dritti
+  e interi girati/), e 120 istanze di biscottio non-conformi (/rotti dritti e
+  rotti girati/), per un totale di 240 istanze per tipo e 1440 istanze totali.
