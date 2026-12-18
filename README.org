@@ -1,4 +1,4 @@
-* Nome da decidere
+* I Love COCKies
 
   Pipeline di object-detection e controllo qualità per biscotti implementata in
   MATLAB.
@@ -8,7 +8,7 @@
   Il dataset contiene un totale di 1440 istanze, divise in *6 tipi* di biscotti:
   *pan di stelle*, *galletti*, *gocciole*, *pavesini*, *abbracci*, *cookies*.
 
-  #+caption: Pavesino, gocciola, pan di stelle, galletto, cookie e abbraccop
+  #+caption: Pavesino, gocciola, pan di stelle, galletto, cookie e abbraccio
   #+name: fig:biscotti
   #+attr_org: :width 250 :align center
   [[file:./esempi.png]]
