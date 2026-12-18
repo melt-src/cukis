@@ -1,0 +1,51 @@
+#+TITLE: Scelte implementative
+#+AUTHOR: Mattia Opromolla, Giacomo Sironi, Samuele Muttoni
+
+* Acquisire in batch è dispendioso e impreciso
+
+  1) *Sbatti e tempo effettivo*: catturare in batch e segmentare a mano 500
+     biscotti è più tedioso, lento e soggetto a errori rispetto a scattare
+     direttamente foto individuali.
+
+  2) *Rischiamo di introdurre bias*: i classificatori "classici" che usiamo noi
+     potrebbero imparare bias legati allo scatto. Ad esempio, se gran parte
+     delle *Macine non-conformi* della Mulino Bianco è acquisita in *batch*, il
+     modello rischia di *associare* *"non-conforme"* a una *feature indesiderata* di
+     quell'immagine (ombra, luce o sfondo) anziché al difetto reale.
+
+  3) *Risoluzione di merda*: inquadrare k biscotti insieme riduce inevitabilmente
+     la qualità.
+
+* Gente più sul pezzo di noi lo fa già
+
+  Praticamente qualunque dataset (/scientifico o industriale/) di object
+  detection o controllo qualità è costituito da foto individuali:
+
+  1) [[https://huggingface.co/datasets/Voxel51/COIL-100][COIL-100]]: 7.200 immagini di 100 oggetti acquisiti singolarmente su
+     piattaforma rotante e sfondo nero uniforme; benchmark storico per metodi
+     non neurali (PCA, istogrammi, k-NN).
+
+  2) [[https://www.kaggle.com/datasets/avdvhh/mvtec-defect-detection-dataset][MVTec]]: riferimento industriale per il controllo qualità; ogni campione è
+     acquisito singolarmente ad alta risoluzione sotto illuminazione
+     controllata.
+
+  3) [[https://github.com/fruits-360/fruits-360-100x100/blob/main/Training/Apple%2010/r0_113_100.jpg][Fruits-360]]: oltre 200.000 immagini con un solo alimento isolato per frame;
+     gli autori scartano l'acquisizione su sfondi complessi poiché induce errori
+     legati al contesto visivo.
+
+* È dimostrato statisticamente
+
+  Studi statistici su pipeline non neurali confermano il vantaggio statistico
+  dell'isolamento del singolo oggetto rispetto a scene multi-oggetto:
+
+  1) [[https://link.springer.com/article/10.1007/s11263-006-9794-4][Zhang, Marszałek, Lazebnik & Schmid (IJCV, 2007)]]: usando descrittori locali
+     provano tramite curve ROC che il test sulle sole feature dell'oggetto
+     isolato supera sistematicamente l'intera immagine con clutter, evitando che
+     l'SVM sfrutti correlazioni spurie dello sfondo.
+
+  2) [[https://www.sciencedirect.com/science/article/abs/pii/S0168169910002206][Nashat, Abdullah, Aramvith & Abdullah (Comput. Electron. Agric., 2011)]]: in
+     un *sistema industriale per biscotti* basato su spazio HSL, analisi di Wilk's
+     lambda e SVM (/senza reti neurali/), raggiungono oltre il *96% di accuratezza*
+     su istanze separate, ma rilevano che biscotti catturati in batch impongono
+     l'uso di Watershed *quadruplicando i tempi di elaborazione* (da 9,0 ms a 36,3
+     ms per biscotto) e *complicando l'estrazione della ROI*.
