@@ -1,19 +1,45 @@
-* I Love COCKies
+* <I-LOVE-COCKies>
 
   Pipeline di object-detection e controllo qualità per biscotti implementata in
   MATLAB.
 
+** Features
+
+  Il sistema <I-LOVE-COCKies> è in grado di *classificare biscotti* in base al
+  tipo e *rilevarne difetti visibili* a partire da acquisizioni con disposizione
+  degli oggetti, e condizioni di acquisizione *non controllate* (/ad esempio
+  scatti acquisiti dalla fotocamera di uno smartphone/). La pipeline di
+  elaborazione implementata da <I-LOVE-COCKies> è strutturata in *4 fasi
+  principali*:
+
+  1) *Segmentazione*: i biscotti vengono individuati e separati dallo sfondo,
+  2) *Riconoscimento*: i biscotti vengono classificati (/in un insieme predefinito
+     di classi/), caratterizzate da forma, colore e texture,
+  3) *Controllo qualità*: eventuali difetti visibili (/rotture, deformazioni,
+     variazioni anomale nella texture o nel colore/) vengono individuati,
+  4) *Visualizzazione dei risultati*: classe, giudizio di conformità e
+     localizzazione dei difetti dei biscotti sono vengono rappresentati
+     graficamente.
+
+  Le tecnologie implementate in MATLAB nel sistema <I-LOVE-COCKies> spaziano tra
+  le seguenti categorie:
+
+  - *Pre-processing* e *gamma-correction*,
+  - *Segmentazione* e *analisi delle componenti connesse*,
+  - Estrazione di *feature* di *forma*, *colore* e *texture*,
+  - *Classificazione*
+
 ** Dataset
 
   Il dataset contiene un totale di 1440 istanze, divise in *6 tipi* di biscotti:
-  *pan di stelle*, *galletti*, *gocciole*, *pavesini*, *abbracci*, *cookies*.
+  *pan di stelle*, *galletti*, *gocciole*, *pavesini*, *abbracci* e *cookies americani*
 
   #+caption: Pavesino, gocciola, pan di stelle, galletto, cookie e abbraccio
   #+name: fig:biscotti
   #+attr_org: :width 250 :align center
   [[file:./esempi.png]]
 
-  Per ciascun tipo sono presenti 240 istanze:
+  . Per ciascun tipo sono presenti 240 istanze:
 
-  - 120 di biscotti conformi (/interi dritti e interi girati/),
-  - 120 di biscotti non-conformi (/rotti dritti e rotti girati/).
+  - 120 di biscotti *conformi* (/interi dritti e interi girati/),
+  - 120 di biscotti *non-conformi* (/rotti dritti e rotti girati/).
