@@ -31,8 +31,9 @@
 
 ** Dataset
 
-  Il dataset contiene un totale di 1440 istanze, divise in *6 tipi* di biscotti:
-  *pan di stelle*, *galletti*, *gocciole*, *pavesini*, *abbracci* e *cookies americani*
+  Il dataset utilizzato per l'addestramento dei classificatori contiene un
+  totale di 1440 istanze, divise in *6 tipi* di biscotti: *pan di stelle*, *galletti*,
+  *gocciole*, *pavesini*, *abbracci* e *cookies americani*
 
   #+caption: Pavesino, gocciola, pan di stelle, galletto, cookie e abbraccio
   #+name: fig:biscotti
@@ -43,3 +44,7 @@
 
   - 120 di biscotti *conformi* (/interi dritti e interi girati/),
   - 120 di biscotti *non-conformi* (/rotti dritti e rotti girati/).
+
+  Le 1440 istanze sono infine state suddivise in *training*, *validation* e *test* set
+  con una proporzione di 70:15:15, per un totale di rispettivamente 1008, 216 e
+  216 istanze per set.
